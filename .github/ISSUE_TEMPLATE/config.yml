@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Install Zee5 Ad Skipper
+    url: https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm
+    about: The official Chrome Web Store listing.
+  - name: FAQ and guide
+    url: https://samdcoder.github.io/zee5-ad-skipper/#faq
+    about: Answers to common questions, known limitations and troubleshooting.

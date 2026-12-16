@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zee5 Ad Skipper – Free Chrome Extension to Block and Skip ZEE5 Ads</title>
+  <meta name="description" content="Zee5 Ad Skipper is a free Chrome extension that blocks ad-network requests and automatically skips video ad breaks on ZEE5. No account, no data collection.">
+  <link rel="canonical" href="https://samdcoder.github.io/zee5-ad-skipper/">
+  <meta name="author" content="Sameer Pathan">
+  <meta name="theme-color" content="#0d1117">
+  <!-- google-site-verification: paste the Search Console meta tag on the next line if you use the HTML-tag method -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zee5 Ad Skipper">
+  <meta property="og:title" content="Zee5 Ad Skipper – block and skip ZEE5 ads in Chrome">
+  <meta property="og:description" content="A free Chrome extension that blocks ad-network requests and automatically skips video ad breaks on ZEE5. No account, no data collection.">
+  <meta property="og:url" content="https://samdcoder.github.io/zee5-ad-skipper/">
+  <meta property="og:image" content="https://samdcoder.github.io/zee5-ad-skipper/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zee5 Ad Skipper: the extension popup showing an ad break being skipped">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="assets/icon-96.png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://samdcoder.github.io/zee5-ad-skipper/#website",
+        "url": "https://samdcoder.github.io/zee5-ad-skipper/",
+        "name": "Zee5 Ad Skipper",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://samdcoder.github.io/zee5-ad-skipper/#developer"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://samdcoder.github.io/zee5-ad-skipper/#developer",
+        "name": "Sameer Pathan",
+        "url": "https://github.com/samdcoder"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://samdcoder.github.io/zee5-ad-skipper/#app",
+        "name": "Zee5 Ad Skipper",
+        "description": "A free Chrome extension that blocks requests to common ad networks and automatically skips video ad breaks on ZEE5 (zee5.com) by detecting them in the player, fast-forwarding or seeking past them, and clicking Skip Ad.",
+        "url": "https://samdcoder.github.io/zee5-ad-skipper/",
+        "installUrl": "https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm",
+        "sameAs": [
+          "https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm",
+          "https://github.com/samdcoder/zee5-ad-skipper"
+        ],
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Browser extension",
+        "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+        "softwareRequirements": "Google Chrome 108 or later (desktop)",
+        "softwareVersion": "1.1.1",
+        "dateModified": "2026-11-21",
+        "fileSize": "27.62 KiB",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "permissions": "declarativeNetRequest, storage, activeTab; host access to *.zee5.com",
+        "featureList": [
+          "Blocks requests to common ad-serving networks using Chrome's declarativeNetRequest rules",
+          "Detects ad breaks in the ZEE5 video player and only acts when several signals agree",
+          "Seeks past ad breaks when the player allows it, otherwise mutes and fast-forwards them at up to 16x",
+          "Clicks the Skip Ad button when it appears",
+          "Restores volume, mute state and playback speed when the programme resumes",
+          "Shows an AD badge and a per-tab count of blocked ad requests"
+        ],
+        "screenshot": "https://samdcoder.github.io/zee5-ad-skipper/assets/popup-adbreak.webp",
+        "image": "https://samdcoder.github.io/zee5-ad-skipper/assets/icon-128.png",
+        "author": {
+          "@id": "https://samdcoder.github.io/zee5-ad-skipper/#developer"
+        },
+        "publisher": {
+          "@id": "https://samdcoder.github.io/zee5-ad-skipper/#developer"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://samdcoder.github.io/zee5-ad-skipper/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Zee5 Ad Skipper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zee5 Ad Skipper is a free Chrome extension by independent developer Sameer Pathan. It blocks requests to common ad networks and automatically skips video ad breaks on ZEE5 (zee5.com) in desktop Google Chrome."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Chrome Web Store listing, click Add to Chrome, then Add extension. Open zee5.com and play a video. If a ZEE5 tab was already open, reload it once. There is nothing to configure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does it work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It works in two layers. Chrome blocks requests to a built-in list of ad networks, so many ads never load. On zee5.com a script watches the player. When several ad signals agree, it seeks past the ad if it can, or mutes it and plays it at up to 16× speed, and it clicks Skip Ad when that button appears."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on all ZEE5 content?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is designed for videos played on zee5.com in desktop Chrome, but it can't guarantee every ad is removed. Ads built into the stream may be fast-forwarded instead of removed, and changes on ZEE5's side can break detection until an update ships. It doesn't work in the ZEE5 mobile or TV apps and doesn't unlock subscription content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is free to install and use. There is no paid tier and no account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it affiliated with ZEE5?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an independent project, not affiliated with, endorsed by or sponsored by ZEE5 or ZEE Entertainment Enterprises Ltd. “ZEE5” is used only to describe the website the extension works with."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it collect personal information?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It has no analytics, telemetry or server. Its only stored data is your settings, kept in Chrome's sync storage. See the privacy policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a problem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open an issue on GitHub or email pathan.sameer3@gmail.com. Include the version shown at the bottom of the popup, your Chrome version, the kind of ZEE5 page (film, episode or live channel) and what happened."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Chrome say it can “block content on any page”?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is Chrome's standard wording for the declarativeNetRequest permission. The blocking rules list ad-serving networks, so they apply to ad requests made from any website. Chrome enforces them itself, and the extension can't read your traffic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work in Edge, Brave or Firefox?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is built and published for Google Chrome. Other Chromium-based browsers that can install from the Chrome Web Store may work but aren't tested. It isn't available for Firefox or Safari."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Zee5 Ad Skipper home">
+        <img src="assets/icon-48.png" width="32" height="32" alt="">
+        <span>Zee5 Ad Skipper</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="#features">Features</a></li>
+          <li class="hide-sm"><a href="#how-it-works">How it works</a></li>
+          <li class="hide-sm"><a href="#faq">FAQ</a></li>
+          <li class="hide-xs"><a href="how-to-block-and-skip-ads-on-zee5-in-chrome/">Guide</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=site-header">Add to Chrome</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Free Chrome extension for ZEE5</span>
+          <h1 id="hero-title">Zee5 Ad Skipper</h1>
+          <p class="lede">Zee5 Ad Skipper blocks ad-network requests and automatically skips video ad breaks on ZEE5 in Google Chrome. Install it, open zee5.com and press play. There is nothing to set up, no account and no data collection.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=hero">Add to Chrome, it's free</a>
+            <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+          </div>
+          <ul class="facts" aria-label="Key facts">
+            <li>Version 1.1.1</li>
+            <li>Desktop Chrome 108+</li>
+            <li>27.6 KiB</li>
+            <li>No data collected</li>
+            <li>Not affiliated with ZEE5</li>
+          </ul>
+        </div>
+        <figure>
+          <img class="popup-shot" src="assets/popup-adbreak.webp" width="280" height="362" alt="The Zee5 Ad Skipper toolbar popup during an ad break: status reads 'Ad break — skipping', with a counter of ad requests blocked in the last five minutes and settings for muting, auto-clicking Skip Ad and maximum playback speed." fetchpriority="high">
+          <figcaption>The toolbar popup during an ad break.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What Zee5 Ad Skipper does</h2>
+        <p class="section-intro">ZEE5 shows two kinds of ads: ones loaded separately from ad networks, and ones built into the video stream itself. A normal ad blocker can only stop the first kind. Zee5 Ad Skipper is built to deal with both.</p>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Stops many ads before they load</h3>
+            <p>Chrome blocks requests to a built-in list of common ad-serving networks, so those ads are never downloaded.</p>
+          </article>
+          <article class="card">
+            <h3>Detects ad breaks in the player</h3>
+            <p>It watches the ZEE5 video player for several ad signals and only acts when they agree, so normal playback is left alone.</p>
+          </article>
+          <article class="card">
+            <h3>Skips or fast-forwards the break</h3>
+            <p>It jumps to the end of the ad when the player allows it. Otherwise it mutes the ad and plays it at up to 16× speed.</p>
+          </article>
+          <article class="card">
+            <h3>Clicks “Skip Ad” for you</h3>
+            <p>When a Skip Ad button appears and can be clicked, the extension presses it straight away.</p>
+          </article>
+          <article class="card">
+            <h3>Puts your playback back</h3>
+            <p>Your volume, mute state and playback speed are restored as soon as the programme resumes.</p>
+          </article>
+          <article class="card">
+            <h3>Shows what it is doing</h3>
+            <p>A red <strong>AD</strong> badge appears on the toolbar icon during an ad break, and the popup counts the ad requests blocked on the current tab.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How to install and use it</h2>
+        <ol class="steps">
+          <li><strong>Install from the Chrome Web Store</strong>Open the <a href="https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=how-it-works">Zee5 Ad Skipper listing</a>, click <em>Add to Chrome</em>, then <em>Add extension</em>.</li>
+          <li><strong>Open ZEE5 and press play</strong>Go to zee5.com and start a film, episode or channel. If a ZEE5 tab was already open, reload it once so the extension can start.</li>
+          <li><strong>Optional: pin it and adjust settings</strong>Pin the icon from Chrome's puzzle-piece menu. Click it to see the status, the blocked-request count and the settings.</li>
+        </ol>
+
+        <h3>Under the hood: two layers</h3>
+        <div class="grid grid-2">
+          <article class="card">
+            <span class="tag">Layer 1 · Network</span>
+            <h3>Ad requests are dropped</h3>
+            <p>The extension ships a short list of blocking rules for common ad-serving networks. Chrome applies them through its <code>declarativeNetRequest</code> API, so the extension never sees your traffic.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Layer 2 · Player</span>
+            <h3>Ad breaks are skipped</h3>
+            <p>Some ads are built into the video stream, so blocking requests can't stop them. On zee5.com a script spots these ad breaks, then seeks past them, fast-forwards them or clicks Skip Ad.</p>
+          </article>
+        </div>
+
+        <h3 style="margin-top:32px">Settings</h3>
+        <p>Everything is on by default. From the toolbar popup you can turn off muting during ads or the automatic Skip Ad click, set the maximum fast-forward speed between 2× and 16×, and pause ad skipping on all ZEE5 tabs with the main switch.</p>
+      </div>
+    </section>
+
+    <section class="block" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title">Why use Zee5 Ad Skipper?</h2>
+        <div class="grid grid-2">
+          <ul class="checklist">
+            <li><strong>Built for ZEE5.</strong> It handles the ads a generic blocker can't reach: the ones built into the video stream.</li>
+            <li><strong>Shorter, quieter ad breaks.</strong> Breaks it can't remove are muted and fast-forwarded.</li>
+            <li><strong>No setup.</strong> Sensible defaults, and a small popup if you want to change them.</li>
+          </ul>
+          <ul class="checklist">
+            <li><strong>Private by design.</strong> No analytics, no telemetry, no server and no account.</li>
+            <li><strong>Lightweight.</strong> About 27 KiB, built on Chrome's Manifest V3.</li>
+            <li><strong>Honest about its limits.</strong> It won't remove every ad, and this page says exactly where it falls short.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="limitations" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 id="limits-title">Known limitations</h2>
+        <ul class="checklist limits">
+          <li><strong>Not every ad disappears.</strong> If the ZEE5 player refuses to seek, an ad built into the stream is muted and sped up rather than removed.</li>
+          <li><strong>It holds back when unsure.</strong> If it isn't confident an ad is playing, it does nothing, so some ads may play normally.</li>
+          <li><strong>ZEE5 can change its player.</strong> A change on ZEE5's side can stop detection until the extension is updated. Please <a href="#faq-report">report it</a> if that happens.</li>
+          <li><strong>Desktop Chrome only.</strong> It needs desktop Chrome 108 or later and does not work in the ZEE5 mobile or TV apps. Other Chromium-based browsers that install from the Chrome Web Store may work but are not tested.</li>
+          <li><strong>It is not a paywall bypass.</strong> It doesn't unlock premium content, change your subscription or get around regional restrictions.</li>
+          <li><strong>The main switch pauses skipping only.</strong> The ad-network blocklist stays active while the extension is enabled. To turn everything off, disable the extension at <code>chrome://extensions</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 id="privacy-title">Privacy and permissions</h2>
+        <p class="section-intro">Zee5 Ad Skipper collects nothing. There is no analytics, no telemetry, no remote server and no third-party service. It stores only your own settings, in Chrome's sync storage. Read the full <a href="privacy/">privacy policy</a>.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="muted small" style="text-align:left;padding:12px 16px">Permissions requested by version 1.1.1</caption>
+            <thead><tr><th scope="col">Permission</th><th scope="col">Why it is needed</th></tr></thead>
+            <tbody>
+              <tr><td><code>declarativeNetRequest</code></td><td>Lets Chrome apply the bundled ad-network blocking rules. Chrome shows this permission as “Block content on any page” because the rules apply to ad requests made from any website, not only ZEE5. The extension never sees those requests.</td></tr>
+              <tr><td>Access to <code>*.zee5.com</code></td><td>Runs the ad-break detector on ZEE5 pages only. The skipping script doesn't run on any other site.</td></tr>
+              <tr><td><code>storage</code></td><td>Remembers your settings.</td></tr>
+              <tr><td><code>activeTab</code></td><td>Shows the status and the blocked-request count for the current tab when you open the popup.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq">
+          <div>
+            <h3>What is Zee5 Ad Skipper?</h3>
+            <p>Zee5 Ad Skipper is a free Chrome extension by independent developer Sameer Pathan. It blocks requests to common ad networks and automatically skips video ad breaks on ZEE5 (zee5.com) in desktop Google Chrome.</p>
+          </div>
+          <div>
+            <h3>How do I install it?</h3>
+            <p>Open the <a href="https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=faq">Chrome Web Store listing</a>, click <em>Add to Chrome</em>, then <em>Add extension</em>. Open zee5.com and play a video. If a ZEE5 tab was already open, reload it once. There is nothing to configure.</p>
+          </div>
+          <div>
+            <h3>How does it work?</h3>
+            <p>It works in two layers. Chrome blocks requests to a built-in list of ad networks, so many ads never load. On zee5.com a script watches the player. When several ad signals agree, it seeks past the ad if it can, or mutes it and plays it at up to 16× speed, and it clicks Skip Ad when that button appears.</p>
+          </div>
+          <div>
+            <h3>Does it work on all ZEE5 content?</h3>
+            <p>It is designed for videos played on zee5.com in desktop Chrome, but it can't guarantee every ad is removed. Ads built into the stream may be fast-forwarded instead of removed, and changes on ZEE5's side can break detection until an update ships. It doesn't work in the ZEE5 mobile or TV apps and doesn't unlock subscription content.</p>
+          </div>
+          <div>
+            <h3>Is it free?</h3>
+            <p>Yes. It is free to install and use. There is no paid tier and no account.</p>
+          </div>
+          <div>
+            <h3>Is it affiliated with ZEE5?</h3>
+            <p>No. It is an independent project, not affiliated with, endorsed by or sponsored by ZEE5 or ZEE Entertainment Enterprises Ltd. “ZEE5” is used only to describe the website the extension works with.</p>
+          </div>
+          <div>
+            <h3>Does it collect personal information?</h3>
+            <p>No. It has no analytics, telemetry or server. Its only stored data is your settings, kept in Chrome's sync storage. See the <a href="privacy/">privacy policy</a>.</p>
+          </div>
+          <div id="faq-report">
+            <h3>How do I report a problem?</h3>
+            <p>Open an issue on <a href="https://github.com/samdcoder/zee5-ad-skipper/issues">GitHub</a> or email <a href="mailto:pathan.sameer3@gmail.com">pathan.sameer3@gmail.com</a>. Include the version shown at the bottom of the popup, your Chrome version, the kind of ZEE5 page (film, episode or live channel) and what happened.</p>
+          </div>
+          <div>
+            <h3>Why does Chrome say it can “block content on any page”?</h3>
+            <p>That is Chrome's standard wording for the <code>declarativeNetRequest</code> permission. The blocking rules list ad-serving networks, so they apply to ad requests made from any website. Chrome enforces them itself, and the extension can't read your traffic.</p>
+          </div>
+          <div>
+            <h3>Does it work in Edge, Brave or Firefox?</h3>
+            <p>It is built and published for Google Chrome. Other Chromium-based browsers that can install from the Chrome Web Store may work but aren't tested. It isn't available for Firefox or Safari.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title">Fewer interruptions on ZEE5</h2>
+        <p class="muted">Free, private and about 27 KiB. Remove it any time from <code>chrome://extensions</code>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=footer-cta">Add to Chrome, it's free</a>
+          <a class="btn btn-ghost" href="how-to-block-and-skip-ads-on-zee5-in-chrome/">Read the guide to ZEE5 ads in Chrome</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong style="color:var(--text)">Zee5 Ad Skipper</strong> is built and maintained by Sameer Pathan.</p>
+        <p>An independent project. Not affiliated with, endorsed by or sponsored by ZEE5 or ZEE Entertainment Enterprises Ltd. ZEE5 is a trademark of its owner.</p>
+        <p>Last updated: <time datetime="2026-12-16">16 December 2026</time></p>
+      </div>
+      <ul>
+        <li><a href="https://chromewebstore.google.com/detail/zee5-ad-skipper/fecfggfdafdemmkbiidlpnhfelmoehhm?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store listing</a></li>
+        <li><a href="how-to-block-and-skip-ads-on-zee5-in-chrome/">Guide: how to block and skip ads on ZEE5 in Chrome</a></li>
+        <li><a href="privacy/">Privacy policy</a></li>
+        <li><a href="https://github.com/samdcoder/zee5-ad-skipper">Documentation and changelog on GitHub</a></li>
+        <li><a href="https://github.com/samdcoder/zee5-ad-skipper/issues">Report a problem</a></li>
+        <li><a href="mailto:pathan.sameer3@gmail.com">Contact: pathan.sameer3@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
